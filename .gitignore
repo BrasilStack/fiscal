@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.pem
+*.key
+node_modules/
+dist/
+target/
+coverage/
+__pycache__/
