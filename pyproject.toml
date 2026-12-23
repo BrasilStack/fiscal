@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "brasilstack-fiscal"
+version = "0.1.0"
+description = "Validação local e segura de documentos fiscais eletrônicos (NF-e, NFC-e e NFS-e)"
+readme = "README.md"
+license = "Apache-2.0 AND MIT"
+license-files = ["LICENSE", "NOTICE", "src/brasilstack/fiscal/esquemas/LICENSE-RECEITA-FEDERAL"]
+requires-python = ">=3.11"
+dependencies = ["lxml>=5.3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "jsonschema>=4.20"]
+
+[project.scripts]
+brasilstack-fiscal = "brasilstack.fiscal.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"brasilstack.fiscal" = ["esquemas/**/*", "contratos/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
