@@ -17,7 +17,7 @@ from lxml import etree
 from .leitura import Limites
 from .validador import NFE, NFSE, Problema, Resultado, analisar, nome_seguro
 
-VERSAO_CONTRATO = "1.1"
+VERSAO_CONTRATO = "1.2"
 MAXIMO_ITENS = 990  # maxOccurs de det no leiaute 4.00
 
 _DECIMAL = re.compile(r"[0-9]{1,15}(\.[0-9]{1,10})?")
@@ -102,6 +102,27 @@ CAMPOS = {
             "valor_seguro": _d("prod/vSeg"),
             "valor_desconto": _d("prod/vDesc"),
             "valor_outros": _d("prod/vOutro"),
+            "compoe_total": _c("prod/indTot"),
+            "bem_usado": _c("prod/indBemMovelUsado"),
+            # O asterisco vale um nível: o grupo do ICMS, do PIS e da Cofins muda de nome conforme o CST.
+            "icms_cst": _c("imposto/ICMS/*/CST"),
+            "icms_valor": _d("imposto/ICMS/*/vICMS"),
+            "icms_fcp": _d("imposto/ICMS/*/vFCP"),
+            "icms_monofasico": _d("imposto/ICMS/*/vICMSMono"),
+            "icms_monofasico_retencao": _d("imposto/ICMS/*/vICMSMonoReten"),
+            "icms_monofasico_retido": _d("imposto/ICMS/*/vICMSMonoRet"),
+            "icms_st": _d("imposto/ICMS/*/vICMSST"),
+            "icms_st_fcp": _d("imposto/ICMS/*/vFCPST"),
+            "icms_st_retido": _d("imposto/ICMS/*/vICMSSTRet"),
+            "icms_efetivo": _d("imposto/ICMS/*/vICMSEfet"),
+            "icms_desonerado": _d("imposto/ICMS/*/vICMSDeson"),
+            "icms_desonerado_deduz": _c("imposto/ICMS/*/indDeduzDeson"),
+            "icms_uf_destino": _d("imposto/ICMSUFDest/vICMSUFDest"),
+            "icms_uf_destino_fcp": _d("imposto/ICMSUFDest/vFCPUFDest"),
+            "importacao_valor": _d("imposto/II/vII"),
+            "issqn_valor": _d("imposto/ISSQN/vISSQN"),
+            "pis_valor": _d("imposto/PIS/*/vPIS"),
+            "cofins_valor": _d("imposto/COFINS/*/vCOFINS"),
             "cst": _c("imposto/IBSCBS/CST"),
             "classificacao": _c("imposto/IBSCBS/cClassTrib"),
             "base": _d("imposto/IBSCBS/gIBSCBS/vBC"),
@@ -135,6 +156,10 @@ CAMPOS = {
             "indicador_operacao": _c("DPS/infDPS/IBSCBS/cIndOp"),
             "valor_bruto": _d("DPS/infDPS/valores/vServPrest/vServ"),
             "valor_total": _d("IBSCBS/totCIBS/vTotNF"),
+            "valor_desconto": _d("DPS/infDPS/valores/vDescCondIncond/vDescIncond"),
+            "issqn_valor": _d("valores/vISSQN"),
+            "pis_valor": _d("DPS/infDPS/valores/trib/tribFed/piscofins/vPis"),
+            "cofins_valor": _d("DPS/infDPS/valores/trib/tribFed/piscofins/vCofins"),
             "cst": _c("DPS/infDPS/IBSCBS/valores/trib/gIBSCBS/CST"),
             "classificacao": _c("DPS/infDPS/IBSCBS/valores/trib/gIBSCBS/cClassTrib"),
             "base": _d("IBSCBS/valores/vBC"),
@@ -272,11 +297,13 @@ def _ler_campos(no, base, mapa, uri):
                 ausentes.append(nome)
                 continue
         else:
-            achados = no.findall("/".join(f"{{{uri}}}{parte}" for parte in relativo.split("/")))
+            achados = no.findall("/".join(parte if parte == "*" else f"{{{uri}}}{parte}" for parte in relativo.split("/")))
             if not achados:
                 ausentes.append(nome)
                 continue
             usados.update(achados)
+            if "/*/" in relativo:
+                caminho = caminho.replace("*", nome_seguro(achados[0].getparent()))
             linha = achados[0].sourceline
             if len(achados) > 1:
                 ilegiveis[nome] = Ilegivel("REPETIDO", caminho, linha)

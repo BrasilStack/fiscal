@@ -79,8 +79,9 @@ completa nada.** Cada campo esperado aparece em um só lugar:
   `sha256`, série e número. Valores e municípios continuam sendo dados fiscais: proteja o resultado.
 - `extrair_lote` aceita até 1.000 documentos e 200 MB; acima disso, recusa o lote inteiro.
 
-Contrato 1.1: `src/brasilstack/fiscal/contratos/documento-extraido.v1.schema.json`. A versão 1.1 acrescentou, na NF-e e na
-NFC-e, `data_saida_entrada`, `data_prevista_entrega` e `tipo_operacao`.
+Contrato 1.2: `src/brasilstack/fiscal/contratos/documento-extraido.v1.schema.json`. A versão 1.1 acrescentou, na NF-e e na
+NFC-e, `data_saida_entrada`, `data_prevista_entrega` e `tipo_operacao`. A 1.2 acrescentou os valores que entram na base do IBS e da
+CBS ou saem dela, como desconto, ICMS, FCP, ISS, PIS e Cofins.
 
 ## Esquemas
 
