@@ -18,12 +18,12 @@ from lxml import etree
 from .leitura import Limites, XmlRecusado, ler
 
 VERSAO_CONTRATO = "1.0"
-_NFE = "http://www.portalfiscal.inf.br/nfe"
-_NFSE = "http://www.sped.fazenda.gov.br/nfse"
+NFE = "http://www.portalfiscal.inf.br/nfe"
+NFSE = "http://www.sped.fazenda.gov.br/nfse"
 _RAIZES = {
-    f"{{{_NFE}}}NFe": "nfe",
-    f"{{{_NFE}}}nfeProc": "nfe",
-    f"{{{_NFSE}}}NFSe": "nfse",
+    f"{{{NFE}}}NFe": "nfe",
+    f"{{{NFE}}}nfeProc": "nfe",
+    f"{{{NFSE}}}NFSe": "nfse",
 }
 _VERSAO_LEIAUTE = {"nfe": ("4.00",), "nfse": ("1.00", "1.01")}
 _MODELOS = {"55": "nfe", "65": "nfce"}
@@ -66,25 +66,30 @@ class Resultado:
 
 def validar(conteudo: bytes, limites: Limites = Limites()) -> Resultado:
     """Valida um documento. Mensagens e caminhos nunca trazem valores do documento."""
+    return analisar(conteudo, limites)[0]
+
+
+def analisar(conteudo: bytes, limites: Limites = Limites()) -> tuple[Resultado, etree._Element | None]:
+    """Como ``validar``, mas devolve também a raiz quando o tipo do documento é conhecido."""
     try:
         raiz = ler(conteudo, limites)
     except XmlRecusado as exc:
-        return Resultado("recusado", problemas=(Problema(exc.codigo, exc.mensagem, linha=exc.linha),))
+        return Resultado("recusado", problemas=(Problema(exc.codigo, exc.mensagem, linha=exc.linha),)), None
 
     familia = _RAIZES.get(raiz.tag)
     if familia is None:
-        return _nao_suportado("DOCUMENTO_NAO_SUPORTADO", "Aceitos: NFe, nfeProc e NFSe, no namespace oficial.")
+        return _nao_suportado("DOCUMENTO_NAO_SUPORTADO", "Aceitos: NFe, nfeProc e NFSe, no namespace oficial."), None
     tipo, versao = _identificar(raiz, familia)
     if tipo is None:
-        return _nao_suportado("MODELO_NAO_SUPORTADO", "Modelo de documento ausente ou diferente de 55 e 65.")
+        return _nao_suportado("MODELO_NAO_SUPORTADO", "Modelo de documento ausente ou diferente de 55 e 65."), None
     if versao not in _VERSAO_LEIAUTE[familia]:
         aceitas = ", ".join(_VERSAO_LEIAUTE[familia])
-        return _nao_suportado("VERSAO_NAO_SUPORTADA", f"Versão do leiaute não suportada. Aceitas: {aceitas}.", tipo)
+        return _nao_suportado("VERSAO_NAO_SUPORTADA", f"Versão do leiaute não suportada. Aceitas: {aceitas}.", tipo), None
 
     info = manifesto()["esquemas"][familia]
     esquema = _esquema(familia)
     if esquema.validate(raiz):
-        return Resultado("valido", tipo, info["identificacao"], avisos=(info["aviso"],))
+        return Resultado("valido", tipo, info["identificacao"], avisos=(info["aviso"],)), raiz
     problemas: dict[Problema, None] = {}
     erros = list(esquema.error_log)
     vistos = 0
@@ -93,7 +98,7 @@ def validar(conteudo: bytes, limites: Limites = Limites()) -> Resultado:
             break
         problemas[_problema(raiz, erro)] = None
         vistos += 1
-    return Resultado("invalido", tipo, info["identificacao"], tuple(problemas), len(erros) - vistos, (info["aviso"],))
+    return Resultado("invalido", tipo, info["identificacao"], tuple(problemas), len(erros) - vistos, (info["aviso"],)), raiz
 
 
 def manifesto() -> dict[str, Any]:
@@ -108,7 +113,7 @@ def _nao_suportado(codigo: str, mensagem: str, tipo: str | None = None) -> Resul
 def _identificar(raiz: etree._Element, familia: str) -> tuple[str | None, str | None]:
     if familia == "nfse":
         return "nfse", raiz.get("versao")
-    ns = {"n": _NFE}
+    ns = {"n": NFE}
     prefixo = "n:NFe/" if raiz.tag.endswith("nfeProc") else ""
     modelo = raiz.findtext(f"{prefixo}n:infNFe/n:ide/n:mod", namespaces=ns)
     info = raiz.find(f"{prefixo}n:infNFe", ns)
@@ -143,9 +148,7 @@ def _caminho(raiz: etree._Element, caminho: str | None) -> str | None:
     partes = []
     no = alvo[0]
     while no is not None:
-        nome = etree.QName(no).localname
-        # Nome de elemento também é entrada do usuário: só repete o que parece nome do leiaute.
-        nome = nome if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,40}", nome) else "?"
+        nome = nome_seguro(no)
         pai = no.getparent()
         if pai is not None:
             irmaos = pai.findall(no.tag)
@@ -154,3 +157,9 @@ def _caminho(raiz: etree._Element, caminho: str | None) -> str | None:
         partes.append(nome)
         no = pai
     return "/" + "/".join(reversed(partes))
+
+
+def nome_seguro(no: etree._Element) -> str:
+    """Nome de elemento também é entrada do usuário: só repete o que parece nome do leiaute."""
+    nome = etree.QName(no).localname
+    return nome if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,40}", nome) else "?"

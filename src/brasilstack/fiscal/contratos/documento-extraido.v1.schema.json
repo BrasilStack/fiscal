@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:brasilstack:contrato:fiscal:documento-extraido:1.0",
+  "title": "Dados de IBS e CBS informados em documento fiscal",
+  "description": "Valores são o texto literal do documento, em reais ou percentual, sem cálculo nem arredondamento. Cada campo esperado aparece em campos, ausentes ou ilegiveis.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contrato",
+    "sha256",
+    "moeda",
+    "validacao",
+    "documento",
+    "itens",
+    "problemas"
+  ],
+  "properties": {
+    "contrato": {
+      "const": "1.0"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "moeda": {
+      "const": "BRL"
+    },
+    "validacao": {
+      "$ref": "urn:brasilstack:contrato:fiscal:resultado-validacao:1.0"
+    },
+    "documento": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "caminho",
+            "linha",
+            "campos",
+            "ausentes",
+            "ilegiveis"
+          ],
+          "properties": {
+            "caminho": {
+              "type": "string"
+            },
+            "linha": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "campos": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/informado"
+              }
+            },
+            "ausentes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "ilegiveis": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/ilegivel"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "itens": {
+      "type": "array",
+      "maxItems": 990,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "caminho",
+          "linha",
+          "campos",
+          "ausentes",
+          "ilegiveis",
+          "posicao",
+          "nao_mapeados"
+        ],
+        "properties": {
+          "caminho": {
+            "type": "string"
+          },
+          "linha": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "campos": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/informado"
+            }
+          },
+          "ausentes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "ilegiveis": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/ilegivel"
+            }
+          },
+          "posicao": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "nao_mapeados": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "problemas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "codigo",
+          "mensagem",
+          "caminho",
+          "linha"
+        ],
+        "properties": {
+          "codigo": {
+            "enum": [
+              "DOCUMENTO_AMBIGUO",
+              "LIMITE_EXCEDIDO",
+              "SEM_ITENS"
+            ]
+          },
+          "mensagem": {
+            "type": "string"
+          },
+          "caminho": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "linha": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "informado": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "valor",
+        "caminho",
+        "linha"
+      ],
+      "properties": {
+        "valor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "caminho": {
+          "type": "string"
+        },
+        "linha": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    },
+    "ilegivel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "motivo",
+        "caminho",
+        "linha"
+      ],
+      "properties": {
+        "motivo": {
+          "enum": [
+            "FORMATO_INVALIDO",
+            "REPETIDO"
+          ]
+        },
+        "caminho": {
+          "type": "string"
+        },
+        "linha": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

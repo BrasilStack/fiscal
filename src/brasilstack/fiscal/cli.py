@@ -1,6 +1,7 @@
 """Valida arquivos XML locais.
 
     brasilstack-fiscal nota.xml outra.xml
+    brasilstack-fiscal --extrair nota.xml
 
 Escreve um resultado JSON por linha. Saída 0: todos válidos; 1: algum não é válido; 2: erro de leitura.
 """
@@ -12,6 +13,7 @@ import json
 import sys
 from pathlib import Path
 
+from .extrator import LoteRecusado, conferir_lote, extrair
 from .leitura import Limites
 from .validador import validar
 
@@ -19,7 +21,13 @@ from .validador import validar
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="brasilstack-fiscal", description="Valida XML de NF-e, NFC-e e NFS-e localmente.")
     parser.add_argument("arquivos", nargs="+", type=Path)
+    parser.add_argument("--extrair", action="store_true", help="inclui os dados de IBS e CBS informados na nota")
     args = parser.parse_args(argv)
+    try:
+        conferir_lote(a.stat().st_size if a.is_file() else 0 for a in args.arquivos)
+    except LoteRecusado as exc:
+        print(exc, file=sys.stderr)
+        return 2
     saida = 0
     for arquivo in args.arquivos:
         try:
@@ -29,9 +37,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{arquivo}: {exc.strerror}", file=sys.stderr)
             saida = 2
             continue
-        resultado = validar(conteudo)
+        resultado = extrair(conteudo) if args.extrair else validar(conteudo)
         print(json.dumps({"arquivo": str(arquivo), **resultado.como_dict()}, ensure_ascii=False))
-        if resultado.situacao != "valido":
+        situacao = resultado.validacao.situacao if args.extrair else resultado.situacao
+        if situacao != "valido" or (args.extrair and resultado.problemas):
             saida = max(saida, 1)
     return saida
 
