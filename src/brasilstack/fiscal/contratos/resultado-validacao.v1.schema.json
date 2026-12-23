@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:brasilstack:contrato:fiscal:resultado-validacao:1.0",
+  "title": "Resultado da validação estrutural de documento fiscal",
+  "description": "Estrutura conferida contra o esquema indicado. Não atesta autorização, assinatura, cálculo nem conformidade.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contrato", "situacao", "tipo", "esquema", "problemas", "problemas_omitidos", "avisos"],
+  "properties": {
+    "contrato": {"const": "1.0"},
+    "situacao": {"enum": ["valido", "invalido", "recusado", "nao_suportado"]},
+    "tipo": {"enum": ["nfe", "nfce", "nfse", null]},
+    "esquema": {"type": ["string", "null"]},
+    "problemas": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["codigo", "mensagem", "caminho", "linha"],
+        "properties": {
+          "codigo": {"type": "string", "pattern": "^[A-Z_]+$"},
+          "mensagem": {"type": "string"},
+          "caminho": {"type": ["string", "null"]},
+          "linha": {"type": ["integer", "null"], "minimum": 1}
+        }
+      }
+    },
+    "problemas_omitidos": {"type": "integer", "minimum": 0},
+    "avisos": {"type": "array", "items": {"type": "string"}}
+  },
+  "allOf": [
+    {"if": {"properties": {"situacao": {"const": "valido"}}}, "then": {"properties": {"problemas": {"maxItems": 0}}}, "else": {"properties": {"problemas": {"minItems": 1}}}}
+  ]
+}

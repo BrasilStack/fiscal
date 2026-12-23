@@ -1,0 +1,35 @@
+{
+  "origem": {
+    "url": "https://github.com/ReceitaFederal/calculadora-rtc-regime-regular/tree/0d4b073da96db8d015e50736d1552bbc7623224e/src/main/resources/xml",
+    "commit": "0d4b073da96db8d015e50736d1552bbc7623224e",
+    "versao_aplicacao": "1.7.3",
+    "consultado_em": "2026-12-23",
+    "licenca": "MIT",
+    "arquivo_licenca": "LICENSE-RECEITA-FEDERAL",
+    "observacao": "Esquemas distribuídos pela Receita Federal em repositório sob licença MIT. Os cabeçalhos indicam elaboração por terceiros (PROCERGS); a cobertura da licença sobre eles não foi confirmada à parte."
+  },
+  "esquemas": {
+    "nfe": {
+      "identificacao": "NF-e/NFC-e 4.00, NT 2025.002 v1.36",
+      "aviso": "Esquema da NT 2025.002 v1.36; há versões posteriores da nota técnica. Campo criado depois pode ser apontado como inválido.",
+      "arquivos": {
+        "nfe/nota.xsd": "392df809f36aaf2074125a330126e6e3f097ad07344bbcfaa9288c4c1f7541f0",
+        "nfe/originais/DFeTiposBasicos_v1.00.xsd": "c1c1f700de03da50c82f3fbf23db7e98929b5d1ee1bdedb4d546e33efa498ee6",
+        "nfe/originais/leiauteNFe_v4.00.xsd": "7d8af488538fe78809088f9c494cb7521ae856982210fd13a25496ccf429c8c1",
+        "nfe/originais/nfe_v4.00.xsd": "66a117aaa78687fdb1355fc32a380ec859f3a98e850d7c4de5a07935eb1a6030",
+        "nfe/originais/tiposBasico_v4.00.xsd": "63d393d69fb63568e39277d9794348fbe107e1c15d2dbce32fb63b6e41472c6d",
+        "nfe/originais/xmldsig-core-schema_v1.01.xsd": "f56744a5f51c03f027de13f39f869307091781a9ef1d91b1ebe14719ce28e1ac"
+      }
+    },
+    "nfse": {
+      "identificacao": "NFS-e nacional 1.01, NT 004 v1.01.03",
+      "aviso": "Esquema da NT 004 v1.01.03; há notas técnicas posteriores. Campo criado depois pode ser apontado como inválido.",
+      "arquivos": {
+        "nfse/nota.xsd": "84d634707178208860f76e3207f84275c62d5c4a92ce1aa81b36270c89a7a45c",
+        "nfse/originais/tiposComplexos_v1.01.xsd": "e8e09d525574cc224ca6d1f8d8eb0366043ab2a3aa8d0d234058e6244d60e371",
+        "nfse/originais/tiposSimples_v1.01.xsd": "ce2db37b0f0b6e7edb4d0e2a0fbede01c774ae27d33dd038345de7f117c128e8",
+        "nfse/originais/xmldsig-core-schema.xsd": "6708375dd1fc5d1d42ebabfa7b2370935087c0a231e1daa2502612df084fd194"
+      }
+    }
+  }
+}

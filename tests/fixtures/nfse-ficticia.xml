@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Documento fictício para testes. Sem valor fiscal; assinatura sem validade. -->
+<NFSe versao="1.01" xmlns="http://www.sped.fazenda.gov.br/nfse">
+  <infNFSe Id="NFS43149022200000000000000000000000000127030000000010">
+    <xLocEmi>PORTO ALEGRE</xLocEmi><xLocPrestacao>PORTO ALEGRE</xLocPrestacao><nNFSe>1</nNFSe>
+    <cLocIncid>4314902</cLocIncid><xLocIncid>PORTO ALEGRE</xLocIncid><xTribNac>SERVICO FICTICIO</xTribNac>
+    <verAplic>FICTICIO</verAplic><ambGer>2</ambGer><tpEmis>1</tpEmis><cStat>100</cStat>
+    <dhProc>2027-03-10T10:00:00-03:00</dhProc><nDFSe>1</nDFSe>
+    <emit>
+      <CNPJ>00000000000000</CNPJ><xNome>PRESTADOR FICTICIO</xNome>
+      <enderNac><xLgr>RUA FICTICIA</xLgr><nro>1</nro><xBairro>BAIRRO FICTICIO</xBairro><cMun>4314902</cMun><UF>RS</UF><CEP>00000000</CEP></enderNac>
+    </emit>
+    <valores><vLiq>1200.00</vLiq></valores>
+    <IBSCBS>
+      <cLocalidadeIncid>4314902</cLocalidadeIncid><xLocalidadeIncid>PORTO ALEGRE</xLocalidadeIncid>
+      <valores>
+        <vBC>1200.00</vBC>
+        <uf><pIBSUF>0.05</pIBSUF><pRedAliqUF>60.00</pRedAliqUF><pAliqEfetUF>0.02</pAliqEfetUF></uf>
+        <mun><pIBSMun>0.05</pIBSMun><pRedAliqMun>60.00</pRedAliqMun><pAliqEfetMun>0.02</pAliqEfetMun></mun>
+        <fed><pCBS>10.40</pCBS><pRedAliqCBS>60.00</pRedAliqCBS><pAliqEfetCBS>4.16</pAliqEfetCBS></fed>
+      </valores>
+      <totCIBS>
+        <vTotNF>1200.00</vTotNF>
+        <gIBS><vIBSTot>0.48</vIBSTot><gIBSUFTot><vDifUF>0.00</vDifUF><vIBSUF>0.24</vIBSUF></gIBSUFTot><gIBSMunTot><vDifMun>0.00</vDifMun><vIBSMun>0.24</vIBSMun></gIBSMunTot></gIBS>
+        <gCBS><vDifCBS>0.00</vDifCBS><vCBS>49.92</vCBS></gCBS>
+      </totCIBS>
+    </IBSCBS>
+    <DPS versao="1.01">
+      <infDPS Id="DPS431490220000000000000000001000000000000001">
+        <tpAmb>2</tpAmb><dhEmi>2027-03-10T10:00:00-03:00</dhEmi><verAplic>FICTICIO</verAplic><serie>1</serie><nDPS>1</nDPS>
+        <dCompet>2027-03-10</dCompet><tpEmit>1</tpEmit><cLocEmi>4314902</cLocEmi>
+        <prest><CNPJ>00000000000000</CNPJ><regTrib><opSimpNac>1</opSimpNac><regEspTrib>0</regEspTrib></regTrib></prest>
+        <serv>
+          <locPrest><cLocPrestacao>4314902</cLocPrestacao></locPrest>
+          <cServ><cTribNac>080101</cTribNac><xDescServ>SERVICO FICTICIO</xDescServ><cNBS>122011200</cNBS></cServ>
+        </serv>
+        <valores>
+          <vServPrest><vServ>1200.00</vServ></vServPrest>
+          <trib><tribMun><tribISSQN>1</tribISSQN><tpRetISSQN>1</tpRetISSQN></tribMun><totTrib><indTotTrib>0</indTotTrib></totTrib></trib>
+        </valores>
+        <IBSCBS>
+          <finNFSe>0</finNFSe><indFinal>0</indFinal><cIndOp>100301</cIndOp><indDest>0</indDest>
+          <valores><trib><gIBSCBS><CST>200</CST><cClassTrib>200028</cClassTrib></gIBSCBS></trib></valores>
+        </IBSCBS>
+      </infDPS>
+    </DPS>
+  </infNFSe>
+  <Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1"/><Reference URI="#NFS43149022200000000000000000000000000127030000000010"><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/><DigestValue>AAAAAAAAAAAAAAAAAAAAAAAAAAA=</DigestValue></Reference></SignedInfo><SignatureValue>RklDVElDSU8=</SignatureValue><KeyInfo><X509Data><X509Certificate>RklDVElDSU8=</X509Certificate></X509Data></KeyInfo></Signature>
+</NFSe>
