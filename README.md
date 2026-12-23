@@ -86,10 +86,14 @@ NFC-e, `data_saida_entrada`, `data_prevista_entrega` e `tipo_operacao`.
 
 | Documento | Esquema empacotado |
 |---|---|
-| NF-e e NFC-e 4.00 | NT 2025.002 v1.36 |
+| NF-e e NFC-e 4.00 | PL 010i v1.02 (NT 2025.002 v1.60), em produção desde 14/12/2026 |
+| NF-e e NFC-e 4.00, anterior | NT 2025.002 v1.36 |
 | NFS-e nacional 1.01 | NT 004 v1.01.03 |
 
-Existem notas técnicas mais novas. **Um campo criado depois pode ser apontado como inválido mesmo estando correto**;
+A NF-e é testada no esquema mais novo e, se não couber, no anterior; `esquema` diz qual foi usado. Assim, notas emitidas
+antes da troca continuam válidas. O resultado não verifica se a versão combina com a data de emissão.
+
+Existem notas técnicas mais novas da NFS-e. **Um campo criado depois pode ser apontado como inválido mesmo estando correto**;
 por isso cada resultado traz um aviso com a versão usada. Origem, licença e hash ficam em
 `src/brasilstack/fiscal/esquemas/manifesto.json`.
 
@@ -104,4 +108,4 @@ Use somente documentos fictícios nos testes. Nunca inclua XML real de clientes.
 
 ## Licença
 
-Código aberto sob a [Apache License 2.0](LICENSE). Os esquemas XSD vêm da Receita Federal, sob licença MIT ([NOTICE](NOTICE)). A licença não concede direito de uso das marcas BrasilStack; materiais de terceiros seguem as próprias licenças.
+Código aberto sob a [Apache License 2.0](LICENSE). Os esquemas XSD vêm da Receita Federal, sob licença MIT, e do portal da SVRS, sem licença indicada ([NOTICE](NOTICE)). A licença não concede direito de uso das marcas BrasilStack; materiais de terceiros seguem as próprias licenças.

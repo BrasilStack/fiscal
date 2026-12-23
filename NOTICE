@@ -3,9 +3,14 @@ Copyright 2026 colaboradores da BrasilStack
 
 Licenciado sob a Apache License, Version 2.0 (veja LICENSE).
 
-Os arquivos .xsd em src/brasilstack/fiscal/esquemas foram copiados sem alteração
+Os arquivos .xsd em src/brasilstack/fiscal/esquemas/nfe e nfse foram copiados sem alteração
 de https://github.com/ReceitaFederal/calculadora-rtc-regime-regular, commit
 0d4b073da96db8d015e50736d1552bbc7623224e, distribuído pela Receita Federal do
 Brasil sob a licença MIT (veja LICENSE-RECEITA-FEDERAL na mesma pasta).
+
+Os arquivos em src/brasilstack/fiscal/esquemas/nfe-010i/originais foram copiados sem
+alteração do pacote oficial PL_010i_v1.02.zip, publicado em
+https://dfe-portal.svrs.rs.gov.br/Nfe/Documentos, que não indica licença. A licença
+Apache deste projeto não se aplica a eles.
 
 Projeto independente, sem vínculo com órgãos públicos.
