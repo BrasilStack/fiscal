@@ -45,7 +45,7 @@ def test_nfe_extrai_itens_com_valor_literal():
     assert (e.validacao.situacao, len(e.itens)) == ("valido", 2)
     assert valores(e.itens[1]) == {
         "numero": "2", "ncm": "94036000", "cfop": "5102", "unidade": "UN", "quantidade": "1.0000",
-        "valor_bruto": "1200.00", "cst": "200", "classificacao": "200028", "base": "1200.00",
+        "valor_bruto": "1200.00", "compoe_total": "1", "icms_cst": "41", "cst": "200", "classificacao": "200028", "base": "1200.00",
         "ibs_uf_aliquota": "0.0500", "ibs_uf_reducao": "60.0000", "ibs_uf_aliquota_efetiva": "0.0200", "ibs_uf_valor": "0.24",
         "ibs_municipio_aliquota": "0.0500", "ibs_municipio_reducao": "60.0000",
         "ibs_municipio_aliquota_efetiva": "0.0200", "ibs_municipio_valor": "0.24", "ibs_valor": "0.48",
@@ -66,6 +66,17 @@ def test_datas_do_fornecimento():
     lidos = valores(e.documento)
     assert (lidos["data_saida_entrada"], lidos["data_prevista_entrega"], lidos["tipo_operacao"]) == (
         "2027-03-11T08:00:00-03:00", "2027-03-12", "1")
+
+
+def test_componentes_da_base():
+    icms = ("<ICMS00><orig>0</orig><CST>00</CST><modBC>3</modBC><vBC>1000.00</vBC><pICMS>17.00</pICMS><vICMS>170.00</vICMS>"
+            "<pFCP>2.00</pFCP><vFCP>20.00</vFCP></ICMS00>")
+    e = checar(ler("nfe").replace("<ICMS40><orig>0</orig><CST>41</CST></ICMS40>", icms, 1))
+    assert e.validacao.situacao == "valido"
+    lidos = valores(e.itens[0])
+    assert (lidos["icms_cst"], lidos["icms_valor"], lidos["icms_fcp"]) == ("00", "170.00", "20.00")
+    assert e.itens[0].campos["icms_valor"].caminho == "/NFe/infNFe/det[1]/imposto/ICMS/ICMS00/vICMS"
+    assert "icms_valor" in e.itens[1].ausentes
 
 
 def test_nfse_usa_os_mesmos_nomes():
@@ -121,7 +132,10 @@ def test_todo_caminho_mapeado_existe_no_esquema_oficial(pasta, tipo, originais):
         return achados
 
     def descer(no, partes):
-        for parte in partes:
+        for n, parte in enumerate(partes):
+            if parte == "*":
+                declarado = tipos.get(no.get("type"), no)
+                return any(descer(filho, partes[n + 1:]) for filho in filhos(declarado).values())
             declarado = tipos.get(no.get("type"), no) if no.tag == f"{xs}element" else no
             no = filhos(declarado).get(parte)
             if no is None:
