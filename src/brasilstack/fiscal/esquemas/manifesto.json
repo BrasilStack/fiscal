@@ -6,12 +6,34 @@
     "consultado_em": "2026-12-23",
     "licenca": "MIT",
     "arquivo_licenca": "LICENSE-RECEITA-FEDERAL",
-    "observacao": "Esquemas distribuídos pela Receita Federal em repositório sob licença MIT. Os cabeçalhos indicam elaboração por terceiros (PROCERGS); a cobertura da licença sobre eles não foi confirmada à parte."
+    "observacao": "Esquemas distribuídos pela Receita Federal em repositório sob licença MIT. Os cabeçalhos indicam elaboração por terceiros (PROCERGS); a cobertura da licença sobre eles não foi confirmada à parte. Vale para os esquemas sem origem própria."
   },
   "esquemas": {
+    "nfe-010i": {
+      "identificacao": "NF-e/NFC-e 4.00, PL 010i v1.02, NT 2025.002 v1.60",
+      "aviso": "Só a estrutura é verificada; as regras de validação da NT 2025.002 não são aplicadas. Campo criado depois do PL 010i v1.02 pode ser apontado como inválido.",
+      "origem": {
+        "url": "https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=2&nomeArquivo=PL_010i_v1.02.zip",
+        "pagina": "https://dfe-portal.svrs.rs.gov.br/Nfe/Documentos",
+        "pacote": "PL_010i_v1.02.zip",
+        "sha256_pacote": "47816c411efac8b585e98d2f7526e9ccf30c96aa4824599f3684270adaf5f25b",
+        "consultado_em": "2026-12-23",
+        "producao_desde": "2026-12-14",
+        "licenca": null,
+        "observacao": "Esquema oficial publicado no portal da SVRS sem indicação de licença. Copiado sem alteração; nfe-010i/nota.xsd foi escrito neste projeto. Redistribuição pendente de decisão do mantenedor."
+      },
+      "arquivos": {
+        "nfe-010i/nota.xsd": "7cdeb6c50f703ec759baf5cc30d733310b8b7c57d11c0bd8ee8420347816dea7",
+        "nfe-010i/originais/DFeTiposBasicos_v1.00.xsd": "e7e675cf0be2842487ed2b50da946f1acc1d9a527d981b6e47bc3f761af3e851",
+        "nfe-010i/originais/leiauteNFe_v4.00.xsd": "920eaf722fb4bf1dc807ae23629cc6dca2829a5db46661f635392a1e32cd44ea",
+        "nfe-010i/originais/nfe_v4.00.xsd": "adce3646c13ceb54922ec3142fc1dc45bd4fb839ac35ad583e86c733c07d27df",
+        "nfe-010i/originais/tiposBasico_v4.00.xsd": "772619c85723e598840667ca66e7298a250442df47eeb94b397d2a333ce62047",
+        "nfe-010i/originais/xmldsig-core-schema_v1.01.xsd": "f56744a5f51c03f027de13f39f869307091781a9ef1d91b1ebe14719ce28e1ac"
+      }
+    },
     "nfe": {
       "identificacao": "NF-e/NFC-e 4.00, NT 2025.002 v1.36",
-      "aviso": "Esquema da NT 2025.002 v1.36; há versões posteriores da nota técnica. Campo criado depois pode ser apontado como inválido.",
+      "aviso": "Estrutura do esquema anterior, da NT 2025.002 v1.36. Em 14/12/2026 entrou em produção o PL 010i v1.02.",
       "arquivos": {
         "nfe/nota.xsd": "392df809f36aaf2074125a330126e6e3f097ad07344bbcfaa9288c4c1f7541f0",
         "nfe/originais/DFeTiposBasicos_v1.00.xsd": "c1c1f700de03da50c82f3fbf23db7e98929b5d1ee1bdedb4d546e33efa498ee6",

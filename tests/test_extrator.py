@@ -94,15 +94,17 @@ def test_caminho_e_linha_levam_ao_valor(nome):
             assert no.sourceline == campo.linha
 
 
-@pytest.mark.parametrize("familia, tipo, originais", [
+@pytest.mark.parametrize("pasta, tipo, originais", [
+    ("nfe-010i", "TNFe", ("leiauteNFe_v4.00.xsd", "DFeTiposBasicos_v1.00.xsd", "tiposBasico_v4.00.xsd")),
     ("nfe", "TNFe", ("leiauteNFe_v4.00.xsd", "DFeTiposBasicos_v1.00.xsd", "tiposBasico_v4.00.xsd")),
     ("nfse", "TCNFSe", ("tiposComplexos_v1.01.xsd",)),
 ])
-def test_todo_caminho_mapeado_existe_no_esquema_oficial(familia, tipo, originais):
+def test_todo_caminho_mapeado_existe_no_esquema_oficial(pasta, tipo, originais):
+    familia = pasta.split("-")[0]
     xs = "{http://www.w3.org/2001/XMLSchema}"
     tipos = {}
     for nome in originais:
-        raiz = etree.fromstring(PACOTE.joinpath(f"esquemas/{familia}/originais/{nome}").read_bytes())
+        raiz = etree.fromstring(PACOTE.joinpath(f"esquemas/{pasta}/originais/{nome}").read_bytes())
         tipos.update({t.get("name"): t for t in raiz.findall(f"{xs}complexType")})
 
     def filhos(no):

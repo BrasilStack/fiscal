@@ -47,6 +47,17 @@ def test_documento_ficticio_valido(tipo):
     assert resultado.esquema and resultado.avisos
 
 
+def test_nota_e_testada_no_esquema_novo_e_no_anterior():
+    novo = checar(ler("nfe").replace("<vBC>1200.00</vBC>", "<vBC>1200.00</vBC><gRedBC><vRedBCCBS>1.00</vRedBCCBS></gRedBC>"))
+    assert (novo.situacao, "010i" in novo.esquema) == ("valido", True)
+
+    # A competência da transferência de crédito só passou a ser exigida no PL 010i.
+    inicio, fim = ler("nfe").split("<gIBSCBS>", 1)
+    transferencia = "<gTransfCred><vIBS>1.00</vIBS><vCBS>1.00</vCBS></gTransfCred>"
+    antigo = checar(inicio + transferencia + fim.split("</gIBSCBS>", 1)[1])
+    assert (antigo.situacao, "v1.36" in antigo.esquema) == ("valido", True)
+
+
 def test_nfe_dentro_de_nfeproc():
     nota = ler("nfe").split("-->\n", 1)[1]
     chave = nota.split('Id="NFe', 1)[1][:44]

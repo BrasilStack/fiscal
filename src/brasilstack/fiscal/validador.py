@@ -26,6 +26,8 @@ _RAIZES = {
     f"{{{NFSE}}}NFSe": "nfse",
 }
 _VERSAO_LEIAUTE = {"nfe": ("4.00",), "nfse": ("1.00", "1.01")}
+# Do mais novo para o mais antigo: nota emitida antes da troca pode só caber no anterior.
+_VERSOES_ESQUEMA = {"nfe": ("nfe-010i", "nfe"), "nfse": ("nfse",)}
 _MODELOS = {"55": "nfe", "65": "nfce"}
 _MAXIMO_PROBLEMAS = 100
 _CODIGOS = {
@@ -86,12 +88,16 @@ def analisar(conteudo: bytes, limites: Limites = Limites()) -> tuple[Resultado, 
         aceitas = ", ".join(_VERSAO_LEIAUTE[familia])
         return _nao_suportado("VERSAO_NAO_SUPORTADA", f"Versão do leiaute não suportada. Aceitas: {aceitas}.", tipo), None
 
-    info = manifesto()["esquemas"][familia]
-    esquema = _esquema(familia)
-    if esquema.validate(raiz):
-        return Resultado("valido", tipo, info["identificacao"], avisos=(info["aviso"],)), raiz
+    infos = manifesto()["esquemas"]
+    tentativas = []
+    for nome in _VERSOES_ESQUEMA[familia]:
+        esquema, info = _esquema(nome), infos[nome]
+        if esquema.validate(raiz):
+            return Resultado("valido", tipo, info["identificacao"], avisos=(info["aviso"],)), raiz
+        tentativas.append((list(esquema.error_log), info))
+    # Relata a versão que mais se aproxima da nota; no empate, a mais nova.
+    erros, info = min(tentativas, key=lambda t: len(t[0]))
     problemas: dict[Problema, None] = {}
-    erros = list(esquema.error_log)
     vistos = 0
     for erro in erros:
         if len(problemas) == _MAXIMO_PROBLEMAS:
@@ -120,14 +126,14 @@ def _identificar(raiz: etree._Element, familia: str) -> tuple[str | None, str | 
     return _MODELOS.get(modelo or ""), info.get("versao") if info is not None else None
 
 
-def _esquema(familia: str) -> etree.XMLSchema:
+def _esquema(nome: str) -> etree.XMLSchema:
     # Um por thread: XMLSchema guarda o registro de erros da última validação.
-    if not hasattr(_esquemas, familia):
+    if not hasattr(_esquemas, nome):
         with resources.as_file(resources.files(__package__).joinpath("esquemas")) as pasta:
             analisador = etree.XMLParser(no_network=True, resolve_entities=False)
-            arvore = etree.parse(str(pasta / familia / "nota.xsd"), analisador)
-            setattr(_esquemas, familia, etree.XMLSchema(arvore))
-    return getattr(_esquemas, familia)
+            arvore = etree.parse(str(pasta / nome / "nota.xsd"), analisador)
+            setattr(_esquemas, nome, etree.XMLSchema(arvore))
+    return getattr(_esquemas, nome)
 
 
 def _problema(raiz: etree._Element, erro: Any) -> Problema:
