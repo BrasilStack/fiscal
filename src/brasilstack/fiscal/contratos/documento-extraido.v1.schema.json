@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:brasilstack:contrato:fiscal:documento-extraido:1.0",
+  "$id": "urn:brasilstack:contrato:fiscal:documento-extraido:1.1",
   "title": "Dados de IBS e CBS informados em documento fiscal",
   "description": "Valores são o texto literal do documento, em reais ou percentual, sem cálculo nem arredondamento. Cada campo esperado aparece em campos, ausentes ou ilegiveis.",
   "type": "object",
@@ -16,7 +16,7 @@
   ],
   "properties": {
     "contrato": {
-      "const": "1.0"
+      "const": "1.1"
     },
     "sha256": {
       "type": "string",

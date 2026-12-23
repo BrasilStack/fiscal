@@ -17,7 +17,7 @@ from lxml import etree
 from .leitura import Limites
 from .validador import NFE, NFSE, Problema, Resultado, analisar, nome_seguro
 
-VERSAO_CONTRATO = "1.0"
+VERSAO_CONTRATO = "1.1"
 MAXIMO_ITENS = 990  # maxOccurs de det no leiaute 4.00
 
 _DECIMAL = re.compile(r"[0-9]{1,15}(\.[0-9]{1,10})?")
@@ -66,6 +66,9 @@ CAMPOS = {
             "serie": _c("ide/serie"),
             "numero": _c("ide/nNF"),
             "data_emissao": ("ide/dhEmi", _DATA),
+            "data_saida_entrada": ("ide/dhSaiEnt", _DATA),
+            "data_prevista_entrega": ("ide/dPrevEntrega", _DATA),
+            "tipo_operacao": _c("ide/tpNF"),
             "ambiente": _c("ide/tpAmb"),
             "finalidade": _c("ide/finNFe"),
             "tipo_debito": _c("ide/tpNFDebito"),

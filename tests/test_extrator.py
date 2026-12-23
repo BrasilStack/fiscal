@@ -57,6 +57,17 @@ def test_nfe_extrai_itens_com_valor_literal():
     assert not e.itens[0].nao_mapeados
 
 
+def test_datas_do_fornecimento():
+    ausentes = {"data_saida_entrada", "data_prevista_entrega"}
+    assert ausentes <= set(checar(ler("nfe")).documento.ausentes)
+    e = checar(ler("nfe").replace("<tpNF>1</tpNF>", "<dhSaiEnt>2027-03-11T08:00:00-03:00</dhSaiEnt>"
+                                  "<dPrevEntrega>2027-03-12</dPrevEntrega><tpNF>1</tpNF>"))
+    assert e.validacao.situacao == "valido"
+    lidos = valores(e.documento)
+    assert (lidos["data_saida_entrada"], lidos["data_prevista_entrega"], lidos["tipo_operacao"]) == (
+        "2027-03-11T08:00:00-03:00", "2027-03-12", "1")
+
+
 def test_nfse_usa_os_mesmos_nomes():
     e = checar(ler("nfse"))
     lidos = valores(e.itens[0])
