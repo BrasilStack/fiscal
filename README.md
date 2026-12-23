@@ -13,7 +13,8 @@
 
 # fiscal
 
-Validação local da estrutura de NF-e, NFC-e e NFS-e nacional contra os esquemas oficiais, sem acesso à rede.
+Validação local da estrutura de NF-e, NFC-e e NFS-e nacional contra os esquemas oficiais e extração dos dados de
+IBS e CBS informados, sem acesso à rede.
 
 **Experimental.** Confere só a estrutura do XML. Não verifica assinatura, autorização, regras de negócio da
 SEFAZ nem o cálculo dos tributos, não transmite documentos e não atesta conformidade.
@@ -45,6 +46,40 @@ Um erro de estrutura pode interromper a checagem dos elementos seguintes: corrij
 
 As mensagens trazem código, caminho e linha, mas **não repetem valores do documento**. O contrato está em
 `src/brasilstack/fiscal/contratos/resultado-validacao.v1.schema.json`.
+
+## Extração de IBS e CBS
+
+```bash
+brasilstack-fiscal --extrair nota.xml
+```
+
+```python
+from brasilstack.fiscal import extrair
+
+nota = extrair(open("nota.xml", "rb").read())
+for item in nota.itens:
+    cbs = item.campos.get("cbs_valor")   # valor, caminho e linha; None se não foi informado
+    print(item.posicao, cbs and cbs.valor, item.ausentes)
+```
+
+Copia o que a nota informa, com os mesmos nomes para NF-e, NFC-e e NFS-e. **Não calcula, não arredonda e não
+completa nada.** Cada campo esperado aparece em um só lugar:
+
+| Lista | Significado |
+|---|---|
+| `campos` | Texto literal da nota, com caminho e linha |
+| `ausentes` | Não informado; não significa zero nem erro, pois há campos opcionais |
+| `ilegiveis` | Presente, mas com formato inválido ou repetido |
+
+- `nao_mapeados` lista grupos de IBS, CBS ou Imposto Seletivo com dados que a extração não cobre, como o monofásico. Não
+  conclua nada sobre um item sem olhar esse campo.
+- Nota `invalido` também é extraída, porque o esquema empacotado pode ser mais antigo que ela. Confira `validacao`.
+- Os municípios são copiados com o papel que têm na nota; a extração não decide qual rege o imposto.
+- A saída não traz nome, endereço, CPF, CNPJ nem chave de acesso (que contém o CNPJ). Para identificar a nota, use
+  `sha256`, série e número. Valores e municípios continuam sendo dados fiscais: proteja o resultado.
+- `extrair_lote` aceita até 1.000 documentos e 200 MB; acima disso, recusa o lote inteiro.
+
+Contrato: `src/brasilstack/fiscal/contratos/documento-extraido.v1.schema.json`.
 
 ## Esquemas
 
