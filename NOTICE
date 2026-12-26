@@ -13,4 +13,16 @@ alteração do pacote oficial PL_010i_v1.02.zip, publicado em
 https://dfe-portal.svrs.rs.gov.br/Nfe/Documentos, que não indica licença. A licença
 Apache deste projeto não se aplica a eles.
 
+Os arquivos em src/brasilstack/fiscal/esquemas/evento-nfe-cancelamento/originais e
+evento-nfe-carta-correcao/originais foram copiados sem alteração dos pacotes oficiais
+Evento_Canc_PL_v1.01_NT_2018_004.zip e Evento_CCe_PL_v1.01.zip, publicados no mesmo portal,
+também sem licença indicada. A licença Apache deste projeto não se aplica a eles.
+
+Os arquivos em src/brasilstack/fiscal/esquemas/evento-nfse-*/originais foram copiados sem
+alteração dos pacotes esquemas-xsd-v1.01-20260209.zip e esquemas-xsd-v1.02-20261208.zip, do
+Portal da NFS-e (https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual),
+que publica seu conteúdo sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não
+Adaptada (https://creativecommons.org/licenses/by-nd/3.0/deed.pt_BR). Eles não podem ser
+redistribuídos com alterações.
+
 Projeto independente, sem vínculo com órgãos públicos.

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Documento fictício para testes. Sem valor fiscal; assinatura sem validade. -->
+<evento versao="1.01" xmlns="http://www.sped.fazenda.gov.br/nfse">
+  <infEvento Id="EVT43149022200000000000000000000000000127030000000010101101001">
+    <verAplic>FICTICIO</verAplic><ambGer>2</ambGer><nSeqEvento>001</nSeqEvento><dhProc>2027-03-10T12:00:05-03:00</dhProc><nDFSe>2</nDFSe>
+    <pedRegEvento versao="1.01">
+      <infPedReg Id="PRE43149022200000000000000000000000000127030000000010101101">
+        <tpAmb>2</tpAmb><verAplic>FICTICIO</verAplic><dhEvento>2027-03-10T12:00:00-03:00</dhEvento><CNPJAutor>00000000000000</CNPJAutor><chNFSe>43149022200000000000000000000000000127030000000010</chNFSe>
+        <e101101><xDesc>Cancelamento de NFS-e</xDesc><cMotivo>1</cMotivo><xMotivo>CANCELAMENTO FICTICIO PARA TESTE</xMotivo></e101101>
+      </infPedReg>
+    </pedRegEvento>
+  </infEvento>
+  <Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1"/><Reference URI="#EVT43149022200000000000000000000000000127030000000010101101001"><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/><DigestValue>AAAAAAAAAAAAAAAAAAAAAAAAAAA=</DigestValue></Reference></SignedInfo><SignatureValue>RklDVElDSU8=</SignatureValue><KeyInfo><X509Data><X509Certificate>RklDVElDSU8=</X509Certificate></X509Data></KeyInfo></Signature>
+</evento>

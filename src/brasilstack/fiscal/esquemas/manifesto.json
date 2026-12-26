@@ -52,6 +52,104 @@
         "nfse/originais/tiposSimples_v1.01.xsd": "ce2db37b0f0b6e7edb4d0e2a0fbede01c774ae27d33dd038345de7f117c128e8",
         "nfse/originais/xmldsig-core-schema.xsd": "6708375dd1fc5d1d42ebabfa7b2370935087c0a231e1daa2502612df084fd194"
       }
+    },
+    "evento-nfe-cancelamento": {
+      "identificacao": "Evento de cancelamento da NF-e/NFC-e 1.00, PL v1.01, NT 2018.004",
+      "aviso": "Só a estrutura do evento é verificada; assinatura e registro no órgão autorizador não são conferidos.",
+      "origem": {
+        "url": "https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=2&nomeArquivo=Evento_Canc_PL_v1.01_NT_2018_004.zip",
+        "pagina": "https://dfe-portal.svrs.rs.gov.br/Nfe/Documentos",
+        "pacote": "Evento_Canc_PL_v1.01_NT_2018_004.zip",
+        "sha256_pacote": "71ccd5fcc48f9604a2a8965146df45e3b73e96e87942ab3391be0d55cc0df718",
+        "consultado_em": "2026-12-23",
+        "licenca": null,
+        "observacao": "Esquema oficial publicado no portal da SVRS sem indicação de licença. Arquivos em originais/ copiados sem alteração; nota.xsd foi escrito neste projeto."
+      },
+      "arquivos": {
+        "evento-nfe-cancelamento/nota.xsd": "2e59476448bf99e7530237828ea19972027e2689ed0fa8b09d4e660c2906f50e",
+        "evento-nfe-cancelamento/originais/leiauteEventoCancNFe_v1.00.xsd": "9426ec0d8e3ce441c78d61cf2bd8b6910b7b1cc377a0b337a5a1a9dbe438a66f",
+        "evento-nfe-cancelamento/originais/tiposBasico_v1.03.xsd": "486f7b7e2ac053eddf87661858fbeb171f8dce2e805d501d388665269c95dbf3",
+        "evento-nfe-cancelamento/originais/xmldsig-core-schema_v1.01.xsd": "8ce2a385b593c85acf09cb03521f9e730dad2b2e6a5d02cc6f5b688ca94ce230"
+      }
+    },
+    "evento-nfe-carta-correcao": {
+      "identificacao": "Evento de carta de correção da NF-e 1.00, PL v1.01",
+      "aviso": "Só a estrutura do evento é verificada; assinatura e registro no órgão autorizador não são conferidos.",
+      "origem": {
+        "url": "https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=2&nomeArquivo=Evento_CCe_PL_v1.01.zip",
+        "pagina": "https://dfe-portal.svrs.rs.gov.br/Nfe/Documentos",
+        "pacote": "Evento_CCe_PL_v1.01.zip",
+        "sha256_pacote": "c300695ae3344dcb0c000ec806559e7392c54f7be99599274965050112771f77",
+        "consultado_em": "2026-12-23",
+        "licenca": null,
+        "observacao": "Esquema oficial publicado no portal da SVRS sem indicação de licença. Arquivos em originais/ copiados sem alteração; nota.xsd foi escrito neste projeto."
+      },
+      "arquivos": {
+        "evento-nfe-carta-correcao/nota.xsd": "72c7207918b1f81a1bcdc14899f69fed529e2f3fd36e85677e630afd456f3830",
+        "evento-nfe-carta-correcao/originais/leiauteCCe_v1.00.xsd": "af28107e2e1ab55ee77aaa5bba5e409e3679d8382d69c6cc1d6b0d4af8dbb56c",
+        "evento-nfe-carta-correcao/originais/tiposBasico_v1.03.xsd": "1456f384d8eeab66648ba079b231a95376938afdd7f3cb288a33b7eb2768c7dd",
+        "evento-nfe-carta-correcao/originais/xmldsig-core-schema_v1.01.xsd": "8ce2a385b593c85acf09cb03521f9e730dad2b2e6a5d02cc6f5b688ca94ce230"
+      }
+    },
+    "evento-nfse-1.00": {
+      "identificacao": "Evento da NFS-e nacional 1.00",
+      "aviso": "Só a estrutura do evento é verificada; assinatura e registro no órgão autorizador não são conferidos.",
+      "origem": {
+        "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/esquemas-xsd-v1.01-20260209.zip/@@download/file",
+        "pagina": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual",
+        "pacote": "esquemas-xsd-v1.01-20260209.zip",
+        "sha256_pacote": "e7935cbd9470527c6cc32984c1b2263e614183bf0139ce2733eaaed2de9a8072",
+        "consultado_em": "2026-12-23",
+        "licenca": "CC-BY-ND-3.0",
+        "observacao": "O portal declara: \"Todo o conteúdo deste site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada\". Arquivos em originais/ copiados sem alteração; nota.xsd foi escrito neste projeto."
+      },
+      "arquivos": {
+        "evento-nfse-1.00/nota.xsd": "fabe28d8a057d25a68c7e2100365409c5d3d76c4c98d4c12b4cc1109b2241925",
+        "evento-nfse-1.00/originais/tiposComplexos_v1.00.xsd": "52ecf2a78ffea4cb7f35c30d5c4b6dab8a8e7e84aa4565074eef22b2ab3669e1",
+        "evento-nfse-1.00/originais/tiposEventos_v1.00.xsd": "6743a30763b087f1a5da036ea2864c8798ba4d3c48a293d00ecafefe31770bdf",
+        "evento-nfse-1.00/originais/tiposSimples_v1.00.xsd": "9e35101b2a29b7b09f656ee4d83ed3752bd84d4b7ae370823f24efac744d0f04",
+        "evento-nfse-1.00/originais/xmldsig-core-schema.xsd": "49848f732663aecb618d72ad6130c5c3240f0a10f3a1a8544b7d48a6c726046f"
+      }
+    },
+    "evento-nfse-1.01": {
+      "identificacao": "Evento da NFS-e nacional 1.01",
+      "aviso": "Só a estrutura do evento é verificada; assinatura e registro no órgão autorizador não são conferidos.",
+      "origem": {
+        "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/esquemas-xsd-v1.01-20260209.zip/@@download/file",
+        "pagina": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual",
+        "pacote": "esquemas-xsd-v1.01-20260209.zip",
+        "sha256_pacote": "e7935cbd9470527c6cc32984c1b2263e614183bf0139ce2733eaaed2de9a8072",
+        "consultado_em": "2026-12-23",
+        "licenca": "CC-BY-ND-3.0",
+        "observacao": "O portal declara: \"Todo o conteúdo deste site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada\". Arquivos em originais/ copiados sem alteração; nota.xsd foi escrito neste projeto."
+      },
+      "arquivos": {
+        "evento-nfse-1.01/nota.xsd": "58c858d6309464ee7b1283e002a8a8aaeae5f2e3ead8d9a29cb028cd13b4c240",
+        "evento-nfse-1.01/originais/tiposComplexos_v1.01.xsd": "e8e09d525574cc224ca6d1f8d8eb0366043ab2a3aa8d0d234058e6244d60e371",
+        "evento-nfse-1.01/originais/tiposEventos_v1.01.xsd": "1b32bea21089dc232d78b62d805e9c07382f440d4e0ea2cb3fb6b82ebde68c11",
+        "evento-nfse-1.01/originais/tiposSimples_v1.01.xsd": "830ea116c34d7310699e34b214b7214a65f7e5d3b1f09aeaa702f7e3f4283b17",
+        "evento-nfse-1.01/originais/xmldsig-core-schema.xsd": "49848f732663aecb618d72ad6130c5c3240f0a10f3a1a8544b7d48a6c726046f"
+      }
+    },
+    "evento-nfse-1.02": {
+      "identificacao": "Evento da NFS-e nacional 1.02",
+      "aviso": "Só a estrutura do evento é verificada; assinatura e registro no órgão autorizador não são conferidos.",
+      "origem": {
+        "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/esquemas-xsd-v1.02-20261208.zip/@@download/file",
+        "pagina": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual",
+        "pacote": "esquemas-xsd-v1.02-20261208.zip",
+        "sha256_pacote": "1674752917cda3f7d7ba318c4550e2dd9a1c5af93009680f24f42616db4529e3",
+        "consultado_em": "2026-12-23",
+        "licenca": "CC-BY-ND-3.0",
+        "observacao": "O portal declara: \"Todo o conteúdo deste site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada\". Arquivos em originais/ copiados sem alteração; nota.xsd foi escrito neste projeto."
+      },
+      "arquivos": {
+        "evento-nfse-1.02/nota.xsd": "2625702b76bf77db6c479f9d1a61c45166d64ee6c952fb25369b7ff4a5dac36f",
+        "evento-nfse-1.02/originais/tiposComplexos_v1.02.xsd": "e54883863f2add2dd7e14586cfc56519e2a79422e0d8bca113e962b921effe77",
+        "evento-nfse-1.02/originais/tiposEventos_v1.02.xsd": "4e9ddebf9b88fc1841bda6658d8fce74a86041609372eb73b2add73bfc20faf0",
+        "evento-nfse-1.02/originais/tiposSimples_v1.02.xsd": "62b3de90b9678a587b00da737866399157c11368e3a673686d6ea65f275b9a6a",
+        "evento-nfse-1.02/originais/xmldsig-core-schema.xsd": "8c9792a056aedcadfc95bf16f2d7448a35da40df71533e20aea37d0329980c48"
+      }
     }
   }
 }
