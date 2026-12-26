@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "brasilstack-fiscal"
-version = "0.2.0"
+version = "0.3.0"
 description = "Validação local e segura de documentos fiscais eletrônicos (NF-e, NFC-e e NFS-e)"
 readme = "README.md"
-license = "Apache-2.0 AND MIT"
+license = "Apache-2.0 AND MIT AND CC-BY-ND-3.0"
 license-files = ["LICENSE", "NOTICE", "src/brasilstack/fiscal/esquemas/LICENSE-RECEITA-FEDERAL"]
 requires-python = ">=3.11"
 dependencies = ["lxml>=5.3"]

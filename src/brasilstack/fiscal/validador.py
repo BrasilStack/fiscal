@@ -91,12 +91,18 @@ def analisar(conteudo: bytes, limites: Limites = Limites()) -> tuple[Resultado, 
     infos = manifesto()["esquemas"]
     tentativas = []
     for nome in _VERSOES_ESQUEMA[familia]:
-        esquema, info = _esquema(nome), infos[nome]
+        esquema, info = carregar_esquema(nome), infos[nome]
         if esquema.validate(raiz):
             return Resultado("valido", tipo, info["identificacao"], avisos=(info["aviso"],)), raiz
         tentativas.append((list(esquema.error_log), info))
     # Relata a versão que mais se aproxima da nota; no empate, a mais nova.
     erros, info = min(tentativas, key=lambda t: len(t[0]))
+    problemas, omitidos = listar_problemas(raiz, erros)
+    return Resultado("invalido", tipo, info["identificacao"], problemas, omitidos, (info["aviso"],)), raiz
+
+
+def listar_problemas(raiz: etree._Element, erros: list[Any]) -> tuple[tuple[Problema, ...], int]:
+    """Problemas sem repetição, até o máximo, e quantos erros ficaram de fora."""
     problemas: dict[Problema, None] = {}
     vistos = 0
     for erro in erros:
@@ -104,7 +110,7 @@ def analisar(conteudo: bytes, limites: Limites = Limites()) -> tuple[Resultado, 
             break
         problemas[_problema(raiz, erro)] = None
         vistos += 1
-    return Resultado("invalido", tipo, info["identificacao"], tuple(problemas), len(erros) - vistos, (info["aviso"],)), raiz
+    return tuple(problemas), len(erros) - vistos
 
 
 def manifesto() -> dict[str, Any]:
@@ -126,7 +132,7 @@ def _identificar(raiz: etree._Element, familia: str) -> tuple[str | None, str | 
     return _MODELOS.get(modelo or ""), info.get("versao") if info is not None else None
 
 
-def _esquema(nome: str) -> etree.XMLSchema:
+def carregar_esquema(nome: str) -> etree.XMLSchema:
     # Um por thread: XMLSchema guarda o registro de erros da última validação.
     if not hasattr(_esquemas, nome):
         with resources.as_file(resources.files(__package__).joinpath("esquemas")) as pasta:

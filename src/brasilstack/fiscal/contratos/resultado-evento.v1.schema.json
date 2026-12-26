@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:brasilstack:contrato:fiscal:resultado-evento:1.0",
+  "title": "Resultado da validação estrutural de evento fiscal",
+  "description": "Estrutura conferida contra o esquema indicado. registro repete o que o arquivo informa; assinatura e registro no órgão autorizador não são verificados.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contrato",
+    "situacao",
+    "documento",
+    "codigo",
+    "evento",
+    "registro",
+    "esquema",
+    "problemas",
+    "problemas_omitidos",
+    "avisos"
+  ],
+  "properties": {
+    "contrato": {
+      "const": "1.0"
+    },
+    "situacao": {
+      "enum": [
+        "valido",
+        "invalido",
+        "recusado",
+        "nao_suportado"
+      ]
+    },
+    "documento": {
+      "enum": [
+        "nfe",
+        "nfce",
+        "nfse",
+        null
+      ]
+    },
+    "codigo": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9]{6}$"
+    },
+    "evento": {
+      "enum": [
+        "cancelamento",
+        "cancelamento_por_substituicao",
+        "cancelamento_deferido_por_analise_fiscal",
+        "cancelamento_por_oficio",
+        "carta_correcao",
+        null
+      ]
+    },
+    "registro": {
+      "enum": [
+        "registrado",
+        "registrado_sem_vinculo",
+        "nao_registrado",
+        "sem_confirmacao",
+        null
+      ]
+    },
+    "esquema": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "problemas": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "codigo",
+          "mensagem",
+          "caminho",
+          "linha"
+        ],
+        "properties": {
+          "codigo": {
+            "type": "string",
+            "pattern": "^[A-Z_]+$"
+          },
+          "mensagem": {
+            "type": "string"
+          },
+          "caminho": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "linha": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "problemas_omitidos": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "avisos": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "situacao": {
+            "const": "valido"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "problemas": {
+            "maxItems": 0
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "problemas": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

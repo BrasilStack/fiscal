@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:brasilstack:contrato:fiscal:conferencia-eventos:1.0",
+  "title": "Eventos ligados às notas de um lote",
+  "description": "Cada arquivo aparece em uma só lista, pela posição de entrada. Não prova que uma nota sem evento está válida. Não traz chave de acesso, CPF nem CNPJ.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contrato",
+    "notas",
+    "eventos",
+    "nao_reconhecidos"
+  ],
+  "properties": {
+    "contrato": {
+      "const": "1.0"
+    },
+    "notas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "posicao",
+          "sha256",
+          "documento",
+          "situacao",
+          "eventos",
+          "cartas_correcao",
+          "eventos_nao_avaliados"
+        ],
+        "properties": {
+          "posicao": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "documento": {
+            "enum": [
+              "nfe",
+              "nfce",
+              "nfse"
+            ]
+          },
+          "situacao": {
+            "enum": [
+              "cancelamento_informado",
+              "cancelamento_nao_confirmado",
+              "sem_cancelamento_nos_arquivos",
+              "chave_ilegivel"
+            ]
+          },
+          "eventos": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "cartas_correcao": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "eventos_nao_avaliados": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "eventos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "posicao",
+          "sha256",
+          "resultado",
+          "notas"
+        ],
+        "properties": {
+          "posicao": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "resultado": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "contrato",
+              "situacao",
+              "documento",
+              "codigo",
+              "evento",
+              "registro",
+              "esquema",
+              "problemas",
+              "problemas_omitidos",
+              "avisos"
+            ],
+            "properties": {
+              "contrato": {
+                "const": "1.0"
+              },
+              "situacao": {
+                "enum": [
+                  "valido",
+                  "invalido",
+                  "recusado",
+                  "nao_suportado"
+                ]
+              },
+              "documento": {
+                "enum": [
+                  "nfe",
+                  "nfce",
+                  "nfse",
+                  null
+                ]
+              },
+              "codigo": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[0-9]{6}$"
+              },
+              "evento": {
+                "enum": [
+                  "cancelamento",
+                  "cancelamento_por_substituicao",
+                  "cancelamento_deferido_por_analise_fiscal",
+                  "cancelamento_por_oficio",
+                  "carta_correcao",
+                  null
+                ]
+              },
+              "registro": {
+                "enum": [
+                  "registrado",
+                  "registrado_sem_vinculo",
+                  "nao_registrado",
+                  "sem_confirmacao",
+                  null
+                ]
+              },
+              "esquema": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "problemas": {
+                "type": "array",
+                "maxItems": 100,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "codigo",
+                    "mensagem",
+                    "caminho",
+                    "linha"
+                  ],
+                  "properties": {
+                    "codigo": {
+                      "type": "string",
+                      "pattern": "^[A-Z_]+$"
+                    },
+                    "mensagem": {
+                      "type": "string"
+                    },
+                    "caminho": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "linha": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 1
+                    }
+                  }
+                }
+              },
+              "problemas_omitidos": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "avisos": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "situacao": {
+                      "const": "valido"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "problemas": {
+                      "maxItems": 0
+                    }
+                  }
+                },
+                "else": {
+                  "properties": {
+                    "problemas": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "notas": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    },
+    "nao_reconhecidos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "posicao",
+          "sha256",
+          "codigo"
+        ],
+        "properties": {
+          "posicao": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "codigo": {
+            "type": "string",
+            "pattern": "^[A-Z_]+$"
+          }
+        }
+      }
+    }
+  }
+}
